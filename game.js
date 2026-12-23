@@ -238,7 +238,7 @@ function hurt(v,a,o,src){ // o: dm kx ky st brk slow dir x y
     if(v.gp<=0){v.gp=100;v.st='hurt';v.stun=70;v.t=0;say(v.x,v.y-145,'Defesa quebrada!','#fff3d6')}
     a.energy=Math.min(100,a.energy+1);return true}
   if(v.stun<=0||v.st!='hurt')v.cmb=v.cmbD=0;
-  v.cmb++;m*=Math.max(.4,1-.07*(v.cmb-1));const dm=manso?0:Math.max(1,o.dm*m*(manso===false&&o.p?.aj&&CP.M?.tipo=='a'?1.5:1));v.cmbD+=dm;
+  v.cmb++;if([5,10,15].includes(v.cmb)){const label=v.cmb==5?'COMBO!':v.cmb==10?'MEGA COMBO!':'COMBO DIVINO!';say(o.x||v.x,(o.y||v.y)-112,label,at.c,1.05);G.fx.push({k:'anel',x:o.x||v.x,y:o.y||v.y-45,c:at.c,a:0,l:v.cmb==15?24:18});for(let j=0;j<(v.cmb==15?16:9);j++)bit(o.x||v.x,o.y||v.y-45,at.c)}m*=Math.max(.4,1-.07*(v.cmb-1));const dm=manso?0:Math.max(1,o.dm*m*(manso===false&&o.p?.aj&&CP.M?.tipo=='a'?1.5:1));v.cmbD+=dm;
   S(v).hp-=dm;a.dealt+=dm;a.maxC=Math.max(a.maxC,v.cmb);a.maxD=Math.max(a.maxD,v.cmbD);a.lc=v;{const lk=(a.leech||0)+(S(a).lk||0);if(lk&&a.st!='dead')S(a).hp=Math.min(S(a).max,S(a).hp+dm*lk)}v.n.levou+=dm;
   v.st='hurt';v.atk=null;v.t=0;v.stun=Math.max(9,(o.st||20)-v.cmb*.6);v.vx=dir*o.kx;v.vy=v.gr&&!o.ky?0:o.ky||-3;if(o.ky<0)v.gr=null;v.face=-dir;v.flash=5;
   if(v.big){v.stun*=.6;v.vx*=.5;v.vy*=.75}

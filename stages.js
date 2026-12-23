@@ -169,7 +169,9 @@ function ambient(g,st,tick,W0){const k=SCENES[st].amb;for(let i=0;i<34;i++){cons
   if(k=='confete'){const y=(rnd(i+.2)*900+t*(1+a))%900-120,x=b*W0+Math.sin(t*.03+i)*40;B(g,['#ffd45a','#e84a7a','#5ad0c0','#8a6af0','#f4f0e6'][i%5],x,y,3+Math.abs(Math.sin(t*.1))*6,6)}
   if(k=='neve'){const y=(rnd(i+.2)*1000+t*(.7+a*.9))%1000-240,x=b*W0*1.2-100+Math.sin(t*.015+i)*50,r=i%4?4:6;g.globalAlpha=.85;B(g,'#f4fcff',x,y,r,r)}
   if(k=='areia'){const x=(b*W0*1.3+t*(.8+a*1.4))%(W0+400)-200,y=140+rnd(i+.2)*470+Math.sin(t*.02)*24;g.globalAlpha=.65;B(g,i%3?'#ffe0a0':'#fff8d8',x,y,i%3?9:4,i%3?2:4)}
-  if(k=='vaga'){const p=Math.sin(t*.05+i);if(p>-.3){const x=b*W0+Math.sin(t*.011)*60,y=180+a*430+Math.cos(t*.017)*40;g.globalAlpha=.22;O(g,'#d8ff7a',x,y,11);g.globalAlpha=1;B(g,'#f4ffb0',x-2,y-2,4,4)}}g.globalAlpha=1}}
+  if(k=='vaga'){const p=Math.sin(t*.05+i);if(p>-.3){const x=b*W0+Math.sin(t*.011)*60,y=180+a*430+Math.cos(t*.017)*40;g.globalAlpha=.22;O(g,'#d8ff7a',x,y,11);g.globalAlpha=1;B(g,'#f4ffb0',x-2,y-2,4,4)}}g.globalAlpha=1}
+  /* brilho atmosférico em camadas: partículas pequenas, sem interferir no combate */
+  for(let i=0;i<22;i++){const a=rnd(i+91),b=rnd(i+191),phase=tick*(.35+a*.55)+i*37,x=(b*W0+Math.sin(phase*.018+i)*22+W0)%W0,y=90+((a*690-phase*.42)%690+690)%690;const c=['#fff1bd','#b9e8ff','#ffd0e7'][i%3];g.globalAlpha=.12+.18*(.5+.5*Math.sin(phase*.05));B(g,c,x,y,i%5==0?3:2,i%5==0?3:2)}g.globalAlpha=1}
 /* objetos decorativos apoiados no chão, atrás dos lutadores */
 const Bx=(g,x,y,w,h,k)=>{const t=tones(k);B(g,'#1b1220',x-2,y-h-2,w+4,h+4);B(g,t.d,x,y-h,w,h);B(g,k,x+w*.25,y-h,w*.75,h);B(g,t.l,x+w*.25,y-h,w*.75,3);B(g,t.l,x+w-3,y-h,3,h)};
 const Ov=(g,x,y,a,b,k)=>{const t=tones(k);O(g,'#1b1220',x,y,a+2,b+2);O(g,t.d,x,y,a,b);O(g,k,x+a*.14,y-b*.12,a*.82,b*.82);O(g,t.l,x+a*.4,y-b*.45,a*.3,b*.22)};
