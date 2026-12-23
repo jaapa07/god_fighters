@@ -27,11 +27,11 @@ const BAIRROS2=[
  {st:13,f:'O frio dobrou. A ponte de corda não para quieta.',gate:{e:73},chefe:['geada','Sem Sol, a montanha é toda minha.',['vida50','queda0'],['casca','vulto'],['tartaruga']],m:[
   ['Vento da serra','q',0,'geada,skadi',['tempo60','super'],'vento'],['Brasas na neve','l',8,'alva|skadi',['tempo60','vida50']],['Gelo fino','v',0,'geada,alva,sereno',['troca0','final'],'vidro']]},
  {st:10,f:'Agora a lava é a única luz da ilha.',gate:{e:83,t:'vento'},chefe:['dandara','O Sol se escondeu com medo de mim.',['super','combo8'],['chuva','furia'],['dragao']],m:[
-  ['Cinza no ar','s',60,'estopim|dandara',['vida50','queda0'],'escuro'],['Pavio duplo','k',8,'estopim|boitata',['queda0','item'],'vidro'],['Pedra firme','z',22,'boitata|ardida',['vida50','final']]]},
+  ['Cinza no ar','s',60,'estopim|dandara',['vida50','queda0'],'escuro'],['Pavio duplo','k',8,'estopim|boitata',['queda0','item'],'vidro'],['Pedra firme','z',17,'boitata|ardida',['vida50','final']]]},
  {st:11,f:'Daqui dá para ver a sombra cobrindo o mundo.',gate:{e:93},chefe:['cosmonina','Zero. A contagem acabou.',['vida50','final'],['chuva','fonte'],['relogio']],m:[
   ['Quase sem peso','v',0,'cora,prisma,cosmonina',['queda0','super'],'leve'],['Colheita de estrelas','l',9,'cora|prisma',['tempo60','vida50']],['Doze no vácuo','c',12,'prisma',['tempo45','final'],'leve']]},
  {st:6,f:'O salão está em luto pelo Sol. E o lobo está solto.',gate:{e:104,o:'deus'},chefe:['odin,fenrir','Eu vi este dia. Vi você nele também.',['vida50','super'],['fonte','vulto'],['bode']],m:[
-  ['Ragnarok','k',8,'thor|hel',['vida50','final'],'veloz'],['Loki apagou a luz','v',0,'loki,freia',['troca0','tempo75'],'escuro'],['Runa acesa','z',24,'skadi|freia',['queda0','item']]]},
+  ['Ragnarok','k',8,'thor|hel',['vida50','final'],'veloz'],['Loki apagou a luz','v',0,'loki,freia',['troca0','tempo75'],'escuro'],['Runa acesa','z',17,'skadi|freia',['queda0','item']]]},
  {st:7,f:'O Sol está preso no alto da escada. A serpente também.',gate:{e:116},chefe:['ra,apofis','A serpente me engoliu. Lute comigo, e depois com ela.',['vida50','combo8'],['chuva','furia','sede'],['sino','dragao']],m:[
   ['Peso da sombra','v',0,'anubis,sobek,toth',['vida50','super'],'vidro'],['Cacos do Sol','l',10,'bastet|horus',['tempo60','queda0']],['Última hora','s',60,'anubis|isis',['vida50','item'],'escuro']]}];
 

@@ -16,7 +16,7 @@ const FI={
  zeca:{n:'Zeca Peixe',t:'gelo',hp:112,sp:.86,dm:1.03,re:56,d:'Peixeiro grandalhão. Bate com o peixe inteiro.',sn:'Peixe quicante',un:'Maré cheia',sk:'fish',uk:'wave'},
  guara:{n:'Guará',t:'vento',hp:100,sp:1.12,dm:1.01,re:50,d:'Lobo-guará de garras longas. Salta em cima do rival.',sn:'Bote',un:'Fúria do cerrado',sk:'dash',uk:'flurry'},
  iara:{n:'Iara Maré',t:'gelo',hp:88,sp:1,dm:0.94,re:62,d:'Comanda o rio com as mãos. A bolha persegue o alvo.',sn:'Bolha viva',un:'Olho-d’água',sk:'orb',uk:'geyser'},
- cora:{n:'Cora Coruja',t:'vento',hp:86,sp:1.02,dm:0.94,re:60,d:'Guardiã das corujas, com três pulos. Lança penas em leque.',sn:'Leque de penas',un:'Revoada',sk:'feather',uk:'wind'},
+ cora:{n:'Cora Coruja',t:'vento',hp:92,sp:1.02,dm:1,re:60,d:'Guardiã das corujas, com três pulos. Lança penas em leque.',sn:'Leque de penas',un:'Revoada',sk:'feather',uk:'wind'},
  sucata:{n:'Sucata',t:'fogo',hp:102,sp:.84,dm:0.89,re:50,d:'Robô de panela de pressão. Dispara o próprio punho.',sn:'Punho a vapor',un:'Válvula solta',sk:'fist',uk:'beam'},
  geada:{n:'Geada',t:'gelo',hp:100,sp:.92,dm:0.98,re:64,d:'Lutadora da serra. O gelo brota do chão.',sn:'Fio de geada',un:'Inverno inteiro',sk:'spike',uk:'spikes'},
  breu:{n:'Breu',t:'fogo',hp:87,sp:1.08,dm:0.95,re:62,d:'Capuz fechado e passo leve. Corta de longe.',sn:'Corte de brasa',un:'Noite sem lua',sk:'cres',uk:'flurry'},
@@ -98,9 +98,10 @@ const SPAWN=[[.3,.7,.42,.58],[.2,.8,.12,.88],[.37,.63,.18,.82],[.3,.7,.42,.58],[
 /* ---------- Estado ---------- */
 let G=null,demo=true,W=960,H=540,DPR=1,cam={x:850,y:400,z:.7},paused=false,shake=0,freeze=0,tick=0;
 let LOW=0;const PC=['#ff5a4a','#4fb7ff','#ffd061','#8be07a'];
-const save=(k,v)=>{try{localStorage.setItem('qf.'+k,JSON.stringify(v))}catch(e){}},load=(k,d)=>{try{return JSON.parse(localStorage.getItem('qf.'+k))??d}catch(e){return d}};
-const cfg=load('cfg',{mode:'duelo',stage:8,diff:1});cfg.clima??=0;let TJ=load('trajes',{}),MA=null,EC=null;
-let decks=load('decks2',[PRE[0],PRE[1]]);if(decks.length!=2)decks=[PRE[0],PRE[1]];
+const save=(k,v)=>{try{localStorage.setItem('qf.'+k,JSON.stringify(v))}catch(e){}},/* valor salvo com o tipo errado conta como vazio: o jogo sempre abre */
+ load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('qf.'+k));return v==null||d!=null&&(typeof v!=typeof d||Array.isArray(v)!=Array.isArray(d))?d:v}catch(e){return d}};
+const cfg={mode:'duelo',stage:8,diff:1,clima:0,...load('cfg',{})};if(!ST[cfg.stage])cfg.stage=8;if(![0,1,2].includes(cfg.diff))cfg.diff=1;if(!['duelo','dois','confusao','treino'].includes(cfg.mode))cfg.mode='duelo';if(!(cfg.clima>=0&&cfg.clima<7))cfg.clima=0;let TJ=load('trajes',{}),MA=null,EC=null;
+let decks=load('decks2',[PRE[0],PRE[1]]);if(decks.length!=2||!decks.every(d=>Array.isArray(d)&&d.every(b=>typeof b?.c=='string')))decks=[PRE[0],PRE[1]];
 decks=decks.map(d=>d.filter(b=>{const c=crate(b.c);return c.k!='f'||FI[c.id]}));
 
 function mk(i,deck,ctrl){const t=team(deck);return{i,ctrl,...t,si:0,x:0,y:0,vx:0,vy:0,w:36,h:112,face:i%2?-1:1,gr:null,st:'free',t:0,atk:null,hit:null,chain:0,stun:0,inv:90,jumps:2,upUsed:0,energy:Math.min(100,40+t.slots.reduce((a,s)=>a+s.e0,0)),n:{quedas:0,trocas:0,supers:0,ajudas:0,itens:0,finais:0,levou:0,tecs:0,duplas:0,provs:0},tm:0,gp:100,shield:0,slow:0,swapCd:0,drop:0,dash:0,dashCd:0,cmb:0,cmbD:0,maxC:0,maxD:0,dealt:0,kos:0,last:null,lastT:0,dead:0,out:false,ghost:0,flash:0,anim:R()*9,pose:null,ai:{t:0,inp:{}},prev:{}}}
