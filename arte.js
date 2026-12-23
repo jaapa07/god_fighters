@@ -99,7 +99,7 @@ function dobra(s,e,h,t){const a=Math.hypot(e[0]-s[0],e[1]-s[1])||1,b=Math.hypot(
   let dx=t[0]-s[0],dy=t[1]-s[1],d=Math.hypot(dx,dy)||1;const m=Math.max(Math.abs(a-b)+2,Math.min(a+b-.5,d));dx*=m/d;dy*=m/d;
   const k=Math.acos(Math.max(-1,Math.min(1,(a*a+m*m-b*b)/(2*a*m)))),q=Math.atan2(dy,dx)+k*sg;return[[s[0]+Math.cos(q)*a,s[1]+Math.sin(q)*a],[s[0]+dx,s[1]+dy]]}
 /* lutador do pacote: cada parte gira em volta da própria junta */
-function renderArte(id,p,t,o,cv,q){const R=RIG[id],im=IM['p_'+id],s=R.z/R.h;if(q!=2)q=1/s;const w=SW*q|0,h=SH*q|0;if(!cv||cv.width!=w||cv.height!=h){cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.x=cv.getContext('2d')}
+function renderArte(id,p,t,o,cv,q){const R=RIG[id],im=o.tr?traje(id,o.tr):IM['p_'+id],s=R.z/R.h;if(q!=2)q=1/s;const w=SW*q|0,h=SH*q|0;if(!cv||cv.width!=w||cv.height!=h){cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.x=cv.getContext('2d')}
   const c=cv.x,J=R.j,hp=J[1],nk=J[0],by=p.by/s,sw=o.sw||0,G=1.2;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.imageSmoothingEnabled=q==2;c.setTransform(q*s,0,0,q*s,OX*q,OY*q);c.translate(-hp[0],-R.h);
   if(p.rot){c.translate(hp[0],hp[1]-20);c.rotate(p.rot);c.translate(-hp[0],20-hp[1])}
   const cs=Math.cos(p.ln*.7),sn=Math.sin(p.ln*.7),T=a=>{const x=a[0]-hp[0],y=a[1]-hp[1];return[hp[0]+x*cs-y*sn,hp[1]+x*sn+y*cs+by]};

@@ -44,6 +44,7 @@
 <div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Luta livre</h2></div>
 <div><h3>Modo</h3><div class="modes" id="mModes"></div></div>
 <div><h3>Força da máquina</h3><div class="row" id="mDiff"></div></div>
+<div><h3>Clima</h3><div class="row" id="mClima"></div></div>
 <div><h3>Arena</h3><div class="modes" id="mStages"></div></div>
 <div class="foot"><div id="vs"></div><div class="row"><button data-go="banca">Mudar a banca</button><button class="go" id="start">Lutar</button></div></div></div></section>
 
@@ -54,7 +55,7 @@
 <p>Escolha um caixote e toque na grade para encaixar. Toque num caixote encaixado para tirar. Tempero só vale para o lutador em que encosta.</p>
 <div class="cols"><div><div class="row" style="margin-bottom:10px" id="who"></div><div id="grid"></div><p id="msg" role="status"></p>
 <div class="row"><button id="rot">Girar</button><button id="rnd">Sortear</button><button id="clr">Esvaziar</button></div></div>
-<div><div id="det"><canvas id="pv" width="500" height="390"></canvas><div><h2 id="dN"></h2><p id="dT"></p><p id="dD"></p><p id="dG"></p><div id="dB"></div></div><div class="row" id="dA"></div></div></div></div>
+<div><div id="det"><canvas id="pv" width="500" height="390"></canvas><div><h2 id="dN"></h2><p id="dT"></p><p id="dD"></p><p id="dG"></p><div id="dB"></div></div><div id="dV"></div><div class="row" id="dA"></div></div></div></div>
 <div><div class="row sp" style="margin-bottom:10px"><h3 style="margin:0">Lutadores (até 3 na banca)</h3><div class="row" id="flt"></div></div><div id="lF"></div></div>
 <div><h3>Ajudantes (até 3)</h3><div class="list" id="lH"></div></div>
 <div><h3>Temperos</h3><div class="list" id="lS"></div></div></div></section>
@@ -62,11 +63,11 @@
 <section class="scr solid" id="ctrl"><div class="in">
 <div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Controles</h2></div>
 <div class="keys" id="keys"></div>
-<div class="cols"><div><h3>No celular</h3><ul><li>Encoste o dedo em qualquer ponto do lado esquerdo e arraste para andar.</li><li><b>Puxar para baixo</b> defende. Com Pular, desce da plataforma.</li><li><b>Para cima + Especial</b> sobe batendo.</li><li>Os botões acendem quando dá para usar. Mude tamanho e lado em Ajustes.</li></ul></div>
-<div><h3>Combos</h3><ul><li><b>Leve, forte:</b> estocada que joga longe.</li><li><b>Leve, leve, forte:</b> golpe final. Cada deus tem o seu; os outros usam o do tipo.</li><li><b>Leve, leve, leve, forte:</b> giro que quebra a defesa.</li><li><b>Três leves, pulo, leves no ar, forte:</b> combo aéreo que termina no chão.</li><li><b>Baixo + leve, depois forte:</b> rasteira com estocada.</li><li><b>Correr + leve:</b> investida.</li><li>Leve que acerta também emenda no especial.</li></ul></div>
+<div class="cols"><div><h3>No celular</h3><ul><li>Encoste o dedo em qualquer ponto do lado esquerdo e arraste para andar.</li><li><b>Puxar para baixo</b> defende. Com Pular, desce da plataforma.</li><li><b>Para cima + Especial</b> sobe batendo.</li><li><b>Para baixo + Especial</b> usa a técnica do lutador (35 de energia).</li><li>Os botões acendem quando dá para usar. Mude tamanho e lado em Ajustes.</li></ul></div>
+<div><h3>Combos</h3><ul><li><b>Golpe em dupla:</b> toque em Trocar assim que um golpe acertar. Quem está no banco entra batendo e os dois atacam juntos (30 de energia).</li><li><b>Leve, forte:</b> estocada que joga longe.</li><li><b>Leve, leve, forte:</b> golpe final. Cada deus tem o seu; os outros usam o do tipo.</li><li><b>Leve, leve, leve, forte:</b> giro que quebra a defesa.</li><li><b>Três leves, pulo, leves no ar, forte:</b> combo aéreo que termina no chão.</li><li><b>Baixo + leve, depois forte:</b> rasteira com estocada.</li><li><b>Correr + leve:</b> investida.</li><li>Leve que acerta também emenda no especial.</li></ul></div>
 <div><h3>Triângulo dos tipos</h3><p>Fogo vence Gelo, Gelo vence Vento, Vento vence Fogo: 25% a mais de dano.</p></div>
 <div><h3>Sobrevivência</h3><p>Trocar de lutador apanhando custa meia barra de energia e solta um estouro que afasta todo mundo. Cair da arena tira 35 de vida. Quem fica no banco se recupera devagar.</p></div></div></div></section>
 
 <section class="scr" id="res"><div class="in cx"><h2 id="rT"></h2><div id="rS"></div><div class="row"><button class="go" id="again">Revanche</button><button data-go="setup">Trocar modo</button><button data-go="title">Menu</button></div></div></section>
 <section class="scr" id="pause"><div class="in cx pz"><h2>Pausa</h2><div id="pAlvo"></div><button class="go" id="cont">Continuar</button><button id="re2">Recomeçar</button><button data-go="title" id="pSai">Sair para o menu</button></div></section>
-<script src="arte.js"></script><script src="sprites.js"></script><script src="elenco.js"></script><script src="deuses.js"></script><script src="poderes.js"></script><script src="novos.js"></script><script src="stages.js"></script><script src="toque.js"></script><script src="campanha.js"></script><script>artePronta.then(()=>{const s=document.createElement("script");s.src="game.js";document.body.append(s)});if("serviceWorker" in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
+<script src="arte.js"></script><script src="sprites.js"></script><script src="elenco.js"></script><script src="deuses.js"></script><script src="poderes.js"></script><script src="novos.js"></script><script src="mais.js"></script><script src="stages.js"></script><script src="toque.js"></script><script src="campanha.js"></script><script>artePronta.then(()=>{const s=document.createElement("script");s.src="game.js";document.body.append(s)});if("serviceWorker" in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
