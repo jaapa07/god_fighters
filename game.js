@@ -113,7 +113,7 @@ function newGame(mode,stage,diff){
 }
 const amigo=(a,b)=>a==b||a.tm&&a.tm==b.tm;
 const S=f=>f.slots[f.si],D=f=>FI[S(f).id];
-function place(f){f.x=G.s.W*SPAWN[G.stage][f.i];f.y=180;f.vx=f.vy=0;f.st='free';f.atk=null;f.inv=110;f.quei=f.tinta=f.contra=f.some=0;f.jumps=1;f.cmb=0;f.stun=0;f.upUsed=0;f.gr=null}
+function place(f){f.x=G.s.W*SPAWN[G.stage][f.i];f.y=180;f.vx=f.vy=0;f.st='free';f.atk=null;f.inv=110;f.quei=f.tinta=f.contra=f.some=0;f.jumps=1;f.cmb=0;f.stun=0;f.upUsed=0;f.gr=null;f.nasc=1}
 
 /* ---------- Golpes ---------- */
 const AT={
@@ -321,9 +321,9 @@ function upF(f,I){
   f.py=f.y;f.x+=f.vx;f.y+=f.vy;
   for(const p of G.pl)if(p.s&&f.y>p.y+12&&f.y-95<p.y+p.h){if(f.x+16>p.x&&f.x<p.x+30){f.x=p.x-16;f.vx=0}else if(f.x-16<p.x+p.w&&f.x>p.x+p.w-30){f.x=p.x+p.w+16;f.vx=0}}
   if(!f.gr){const p=f.st=='dead'?null:ground(f);if(p){f.y=p.y;
-      if(p.toldo&&f.vy>8&&f.st!='hurt'){f.vy=-17;f.jumps=1;p.bn=12;sfx('jump')}
+      if(p.toldo&&f.vy>8&&f.st!='hurt'&&!f.nasc){f.vy=-17;f.jumps=1;p.bn=12;sfx('jump')}
       else if(f.st=='hurt'&&f.vy>9){f.vy*=-.45}
-      else{if(f.vy>5){f.sq=Math.min(1,f.vy/14);po(f.x,f.y,f.vy>11?7:4)}f.gr=p;f.vy=0;f.jumps=({pipa:3,cora:3,helice:4})[S(f).id]||D(f).jp||2;f.jumps+=S(f).pj;f.upUsed=0;f.airN=0;if(f.st=='atk'&&['air','spike'].includes(f.atk)&&f.t>12){f.st='free';f.atk=null}}}}
+      else{if(f.vy>5){f.sq=Math.min(1,f.vy/14);po(f.x,f.y,f.vy>11?7:4)}f.gr=p;f.nasc=0;f.vy=0;f.jumps=({pipa:3,cora:3,helice:4})[S(f).id]||D(f).jp||2;f.jumps+=S(f).pj;f.upUsed=0;f.airN=0;if(f.st=='atk'&&['air','spike'].includes(f.atk)&&f.t>12){f.st='free';f.atk=null}}}}
   f.x=cl(f.x,-60,G.s.W+60);
   if(f.y>1020&&f.st!='dead'){f.n.quedas++;S(f).hp-=35;shake=10;if(S(f).hp<=0&&G.mode!='treino'){f.y=900;ko(f)}else{if(S(f).hp<=0)S(f).hp=S(f).max;place(f);say(f.x,220,'Voltou!','#fff3d6');sfx('big')}}
 }

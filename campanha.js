@@ -13,7 +13,7 @@ const BAIRROS=[
  {st:1,f:'Roupa no varal, vão no meio. Olhe onde pisa.',gate:{e:4},chefe:['pipa','Se olhar para baixo, já perdeu.',['queda0','final']],m:[
   ['Sem pisar em falso','q',0,'serelepe',['vida50','tempo45']],['Entrega expressa','t',60,'motoca',['tempo35','super']],['Vizinho chato','v',0,'fole,filo',['troca0','ajuda']]]},
  {st:2,f:'A maré sobe, a maré desce, e o soco vem junto.',gate:{e:9},chefe:['boto','Dança comigo? Só não vale cair na água.',['vida50','combo6']],m:[
-  ['Maré cheia','s',40,'iara|zeca',['vida50','queda0']],['Mão de obra','a',0,'poraque',['vida50','tempo60']],['Corrente elétrica','c',5,'poraque',['tempo30','final']]]},
+  ['Maré cheia','s',40,'iara|zeca',['vida50','queda0']],['Mão de obra','a',0,'poraque',['vida50','tempo60']],['Corrente elétrica','c',4,'poraque',['tempo30','final']]]},
  {st:12,f:'Sol, areia e um quiosque que ninguém quer dividir.',gate:{e:15,t:'gelo'},chefe:['momo','O carnaval só acaba quando eu mandar!',['super','queda0']],m:[
   ['Altinha','k',3,'craque|arara',['queda0','item']],['Antes do sorvete derreter','t',55,'ardida',['tempo35','vida50']],['Raspadinha dupla','v',0,'nino,capivara',['troca0','final']]]},
  {st:3,f:'A mata tem dono. E ele já viu você chegar.',gate:{e:21},chefe:['curupira','Siga as minhas pegadas. Pode confiar.',['vida50','tempo60']],m:[
