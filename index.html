@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>God Fighters</title>
+<meta name="description" content="God Fighters: jogo de luta em plataformas para navegador, no computador e no celular. 72 lutadores em pixel art, 14 arenas, campanha com 56 missões, torneio e conquistas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f2e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="God Fighters">
+<meta property="og:title" content="God Fighters"><meta property="og:description" content="72 lutadores, 14 arenas, campanha e torneio. Abre no navegador."><meta property="og:image" content="https://jaapa07.github.io/god_fighters/capa.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="icone-apple.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<canvas id="game" aria-label="Arena do jogo"></canvas>
+<div id="seg" aria-hidden="true"></div>
+<button id="pb" aria-label="Pausar">❚❚</button>
+<div id="touch"></div>
+<div id="toast" role="status"></div>
+<div id="carga"><img src="logo.webp" alt="God Fighters"><div class="bar"><u></u></div><p>Chamando os deuses…</p></div>
+
+<section class="scr on" id="title"><div class="tl">
+<h1><img id="logo" src="logo.webp" alt="God Fighters"></h1>
+<nav class="menu"><button class="go camp" data-go="campanha" id="mCamp"></button>
+<button data-go="setup"><b>Luta livre</b><small>Duelo, dois jogadores, confusão e treino</small></button>
+<button data-go="torneio"><b>Torneio dos Deuses</b><small>Sete rivais, três chances</small></button>
+<button data-go="banca"><b>Montar a banca</b><small>Lutadores, ajudantes e temperos</small></button>
+<button data-go="loja"><b>Loja</b><small><span class="fic">0</span> fichas</small></button>
+<button data-go="conq"><b>Conquistas</b><small id="mConq"></small></button></nav>
+<div class="row mini"><button data-go="ctrl">Controles</button><button data-go="ajustes">Ajustes</button></div></div>
+<div id="heroi" aria-hidden="true"></div></section>
+
+<section class="scr solid" id="campanha"><div class="in"><div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Campanha</h2><span class="fi">★ <b class="est">0</b></span><span class="fi mo"><b class="fic">0</b> fichas</span><button data-go="loja">Loja</button></div>
+<div id="mapa"></div><div id="bairro"></div></div></section>
+
+<section class="scr solid" id="brief"><div class="in"><div class="topo"><button data-go="campanha" class="vol">Mapa</button><h2 id="bT"></h2></div><div id="bB"></div>
+<div class="foot"><button data-go="banca">Mudar a banca</button><button class="go" id="bGo">Lutar</button></div></div></section>
+
+<section class="scr" id="cres"><div class="in cx"><h2 id="cresT"></h2><div id="cresB"></div><div class="row" id="cresA"></div></div></section>
+
+<section class="scr solid" id="loja"><div class="in"><div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Loja</h2><span class="fi mo"><b class="fic">0</b> fichas</span></div><p>As fichas vêm das estrelas da campanha, das conquistas e das vitórias em outros modos.</p><div id="lojaL"></div></div></section>
+
+<section class="scr solid" id="conq"><div class="in"><div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Conquistas</h2><span class="fi" id="cqN"></span></div><div id="cqL"></div></div></section>
+
+<section class="scr solid" id="ajustes"><div class="in"><div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Ajustes</h2></div><div class="cols"><div id="ajL"></div><div><h3>Botões na tela do celular</h3><div id="ajP"></div></div></div>
+<div><h3>Progresso</h3><p>Estrelas, fichas e conquistas ficam salvas só neste navegador, neste aparelho.</p><button id="apaga" style="margin-top:10px">Apagar meu progresso</button></div></div></section>
+
+<section class="scr solid" id="setup"><div class="in">
+<div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Luta livre</h2></div>
+<div><h3>Modo</h3><div class="modes" id="mModes"></div></div>
+<div><h3>Força da máquina</h3><div class="row" id="mDiff"></div></div>
+<div><h3>Arena</h3><div class="modes" id="mStages"></div></div>
+<div class="foot"><div id="vs"></div><div class="row"><button data-go="banca">Mudar a banca</button><button class="go" id="start">Lutar</button></div></div></div></section>
+
+<section class="scr solid" id="torneio"><div class="in"><div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Torneio dos Deuses</h2></div><div id="tor"></div></div></section>
+
+<section class="scr solid" id="banca"><div class="in">
+<div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Monte a sua banca</h2><button data-go="setup">Luta livre</button><button class="go" data-go="campanha">Campanha</button></div>
+<p>Escolha um caixote e toque na grade para encaixar. Toque num caixote encaixado para tirar. Tempero só vale para o lutador em que encosta.</p>
+<div class="cols"><div><div class="row" style="margin-bottom:10px" id="who"></div><div id="grid"></div><p id="msg" role="status"></p>
+<div class="row"><button id="rot">Girar</button><button id="rnd">Sortear</button><button id="clr">Esvaziar</button></div></div>
+<div><div id="det"><canvas id="pv" width="500" height="390"></canvas><div><h2 id="dN"></h2><p id="dT"></p><p id="dD"></p><p id="dG"></p><div id="dB"></div></div><div class="row" id="dA"></div></div></div></div>
+<div><div class="row sp" style="margin-bottom:10px"><h3 style="margin:0">Lutadores (até 3 na banca)</h3><div class="row" id="flt"></div></div><div id="lF"></div></div>
+<div><h3>Ajudantes (até 3)</h3><div class="list" id="lH"></div></div>
+<div><h3>Temperos</h3><div class="list" id="lS"></div></div></div></section>
+
+<section class="scr solid" id="ctrl"><div class="in">
+<div class="topo"><button data-go="title" class="vol">Voltar</button><h2>Controles</h2></div>
+<div class="keys" id="keys"></div>
+<div class="cols"><div><h3>No celular</h3><ul><li>Encoste o dedo em qualquer ponto do lado esquerdo e arraste para andar.</li><li><b>Puxar para baixo</b> defende. Com Pular, desce da plataforma.</li><li><b>Para cima + Especial</b> sobe batendo.</li><li>Os botões acendem quando dá para usar. Mude tamanho e lado em Ajustes.</li></ul></div>
+<div><h3>Combos</h3><ul><li><b>Leve, forte:</b> estocada que joga longe.</li><li><b>Leve, leve, forte:</b> golpe final. Cada deus tem o seu; os outros usam o do tipo.</li><li><b>Leve, leve, leve, forte:</b> giro que quebra a defesa.</li><li><b>Três leves, pulo, leves no ar, forte:</b> combo aéreo que termina no chão.</li><li><b>Baixo + leve, depois forte:</b> rasteira com estocada.</li><li><b>Correr + leve:</b> investida.</li><li>Leve que acerta também emenda no especial.</li></ul></div>
+<div><h3>Triângulo dos tipos</h3><p>Fogo vence Gelo, Gelo vence Vento, Vento vence Fogo: 25% a mais de dano.</p></div>
+<div><h3>Sobrevivência</h3><p>Trocar de lutador apanhando custa meia barra de energia e solta um estouro que afasta todo mundo. Cair da arena tira 35 de vida. Quem fica no banco se recupera devagar.</p></div></div></div></section>
+
+<section class="scr" id="res"><div class="in cx"><h2 id="rT"></h2><div id="rS"></div><div class="row"><button class="go" id="again">Revanche</button><button data-go="setup">Trocar modo</button><button data-go="title">Menu</button></div></div></section>
+<section class="scr" id="pause"><div class="in cx pz"><h2>Pausa</h2><div id="pAlvo"></div><button class="go" id="cont">Continuar</button><button id="re2">Recomeçar</button><button data-go="title" id="pSai">Sair para o menu</button></div></section>
+<script src="arte.js"></script><script src="sprites.js"></script><script src="elenco.js"></script><script src="deuses.js"></script><script src="poderes.js"></script><script src="novos.js"></script><script src="stages.js"></script><script src="toque.js"></script><script src="campanha.js"></script><script>artePronta.then(()=>{const s=document.createElement("script");s.src="game.js";document.body.append(s)});if("serviceWorker" in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
