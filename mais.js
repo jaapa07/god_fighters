@@ -21,15 +21,16 @@ const DITEM={
  raio(c){part(c,'#6fd3ff',poly(c,[[5,-23],[-13,4],[-2,4],[-7,23],[13,-5],[2,-5]]),{s:3,w:2.5})}};
 
 /* ---------- Trajes: a mesma arte com outras cores; pele e pelo castanho ficam como estão ---------- */
-const TRAJES=['Original','Rival','Festa','Ouro','Sombra'],TRC={};
+const TRAJES=['Original','Rival','Festa','Ouro','Sombra','Eclipse'],TRC={};
 function traje(id,n){const k=id+n;if(TRC[k])return TRC[k];const im=IM['p_'+id],c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0);
  const D=q.getImageData(0,0,c.width,c.height),d=D.data,pele=(h,s,v)=>h>7&&h<39&&s>.14&&(s<.72&&v>.3||s<.88&&v<.86&&v>.16);let tot=0,pl=0;
  const hsv=i=>{const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,M=Math.max(r,g,b),m=Math.min(r,g,b),x=M-m;let h=0;if(x)h=M==r?((g-b)/x+6)%6:M==g?(b-r)/x+2:(r-g)/x+4;return[h*60,M?x/M:0,M]};
- if(n<3)for(let i=0;i<d.length;i+=16)if(d[i+3]>80){const [h,s,v]=hsv(i);if(v>.3){tot++;if(pele(h,s,v))pl++}}
+ if(n<3||n==5)for(let i=0;i<d.length;i+=16)if(d[i+3]>80){const [h,s,v]=hsv(i);if(v>.3){tot++;if(pele(h,s,v))pl++}}
  const guarda=pl<tot*.62;
  for(let i=0;i<d.length;i+=4){if(d[i+3]<8)continue;let [h,s,v]=hsv(i);
   if(n==3){const l=.3*d[i]/255+.59*d[i+1]/255+.11*d[i+2]/255,t=Math.min(1,l*1.75),a=Math.min(1,t*2),b=Math.max(0,t*2-1);d[i]=52+176*a+27*b;d[i+1]=22+134*a+90*b;d[i+2]=14+14*a+150*b;continue}
   if(n==4){const l=(.3*d[i]+.59*d[i+1]+.11*d[i+2])/255,br=s>.55&&v>.75?1:0;d[i]=br?150+90*l:18+92*l;d[i+1]=br?90+110*l:14+80*l;d[i+2]=br?255:34+140*l;continue}
+  if(n==5){if(guarda&&pele(h,s,v)&&s<.72)continue;const l=(.3*d[i]+.59*d[i+1]+.11*d[i+2])/255,t=Math.min(1,l*1.55),a=Math.min(1,t*2),b=Math.max(0,t*2-1);d[i]=22+158*a+75*b;d[i+1]=10+22*a+176*b;d[i+2]=34+28*a+66*b;continue}
   if(guarda&&pele(h,s,v)||s<.1)continue;h=(h+(n==1?165:275))%360;s=Math.min(1,s*1.04);
   const f=x=>{const k=(x+h/60)%6;return(v-v*s*Math.max(0,Math.min(k,4-k,1)))*255};d[i]=f(5);d[i+1]=f(3);d[i+2]=f(1)}
  q.putImageData(D,0,0);return TRC[k]=c}
@@ -138,7 +139,7 @@ M.nat=N;M.evento=G=>{if(--G.evT==70){G.evN=M.ev[G.stage][0];G.evS=R()<.5?1:-1;E.
 M.climas=[[0,'Sortear'],[1,'Limpo'],[2,'Noite'],[3,'Chuva'],[4,'Neve'],[5,'Névoa'],[6,'Fim de tarde']];
 const PODE=[[2,3,5,6],[2,3,5],[3,5,2],[2,3,5],[2,3,4],[2,5,6],[4,5],[2,5,6],[2,3,4,6],[3,5,4],[2,5],[2],[2,3,6],[2,5,6]];
 M.escolhe=(c,st)=>c>1?c:c==1||R()<.4?1:PODE[st][R()*PODE[st].length|0];
-const COR={2:'#5a68c8',3:'#7f8fc0',4:'#c8d8f4',5:'#b8c0d8',6:'#ffb088'};
+const COR={7:'#a878b8',2:'#5a68c8',3:'#7f8fc0',4:'#c8d8f4',5:'#b8c0d8',6:'#ffb088'};
 M.ceu=(g,G,Wt,Ht,t,calm)=>{const c=G.cli;if(!(c>1))return;g.save();g.globalCompositeOperation='multiply';g.fillStyle=COR[c];g.fillRect(0,0,Wt,Ht);g.restore();
  if(c==6){const q=g.createLinearGradient(0,0,0,Ht);q.addColorStop(0,'#ff7a5a44');q.addColorStop(1,'#ffd08a00');g.fillStyle=q;g.fillRect(0,0,Wt,Ht)}if(c==3&&!calm&&t%560<5){g.fillStyle='#e8f0ff55';g.fillRect(0,0,Wt,Ht)}};
 M.frente=(g,G,Wt,Ht,t,cam,low)=>{const c=G.cli;if(!(c>2)||c==6)return;const n=low?.45:1,cx=cam.x*cam.z;g.save();

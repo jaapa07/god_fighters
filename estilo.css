@@ -148,3 +148,13 @@ button:disabled{cursor:not-allowed}
 @media(max-width:560px){.tl{padding:12px}.menu button:nth-child(n+4){grid-column:span 3}.menu button:last-of-type{grid-column:1/-1}.menu .camp{grid-column:1/-1}.menu button{min-height:60px;padding-right:26px}#ajustes .in>div:not(.topo):not(.foot){padding:8px}}
 @media(max-height:480px) and (orientation:landscape){.tl{padding:8px 12px;gap:6px 14px;border-radius:16px}.menu{gap:7px}.menu button{padding-right:26px;min-height:0}}
 @media(max-height:480px) and (orientation:landscape){.tl{grid-template-columns:auto 1fr;padding:6px 12px 10px}#logo{width:min(20vw,150px)}.menu{order:2}.mini{justify-self:end}.menu .camp{padding:6px 14px}.menu .camp .bar{margin-top:4px;height:6px}.menu button{padding-block:5px}.menu small{font-size:12px;line-height:1.15}}
+
+/* volta do Eclipse */
+#voltas{display:grid;grid-template-columns:1fr 1fr;gap:10px}#voltas button{text-align:left;padding:8px 14px;line-height:1.15}#voltas small{display:block;font:700 13px/1.3 Nunito,sans-serif}#voltas .trava{filter:saturate(.4) brightness(.8)}
+#mapa{margin-top:0}
+.ecl{--bg:#2a1038;--deep:#12061e;--blue:#6a2a7a;background:radial-gradient(100% 65% at 50% -5%,#8a2a5a80,transparent 70%),linear-gradient(150deg,#2a1038,#12061e) fixed!important}
+.ecl .topo{background:#12061ef0}.ecl #mapa{background:linear-gradient(#12061e,#4a1a4e)}.ecl .bola img,.ecl .faixa img{filter:hue-rotate(-28deg) saturate(.75) brightness(.62) contrast(1.15)}
+.ecl .mi:not(.chefe){background:linear-gradient(145deg,#6a2a74,#36164a)}.ecl .mi.chefe{background:linear-gradient(100deg,#6a0e2a,#c8501e)}
+.tg{display:inline-block;margin:0 6px 5px 0;padding:2px 9px;border-radius:99px;background:#12061ecc;color:#ffe27a;font:800 12px/1.5 Nunito,sans-serif}
+.regra{margin-top:10px;padding:8px 12px;border-radius:10px;border-left:4px solid #c8a8ff;background:#12061eb0;font-size:15px;line-height:1.35}.regra b{color:#e0ccff}.regra.dom{border-color:#ff7a4a}.regra.dom b{color:#ffb08a}
+#dV{grid-template-columns:repeat(6,1fr)}@media(max-width:560px){#dV{grid-template-columns:repeat(3,1fr)}}

@@ -9,11 +9,12 @@ Jogo de luta em plataformas, feito em JavaScript puro. Abre no navegador do comp
 - 72 lutadores em pixel art: 62 liberados desde o começo, 8 da campanha e 2 chefes do torneio
 - 14 arenas, cada uma com plataformas próprias
 - Campanha com 56 missões, três estrelas em cada uma, portões e um chefe por arena
+- Volta do Eclipse: uma segunda campanha com mais 56 missões, regras novas, chefes com poderes extras e prêmios próprios
 - Loja de fichas com lutadores, ajudantes, temperos e trajes
-- 18 ajudantes, 18 técnicas, golpe em dupla e 9 itens de arena
-- 4 trajes extras para cada lutador
+- 20 ajudantes, 18 técnicas, golpe em dupla e 9 itens de arena
+- 5 trajes extras para cada lutador
 - Climas (noite, chuva, neve, névoa, fim de tarde) e um evento próprio em cada arena
-- 43 conquistas
+- 49 conquistas
 - Torneio dos Deuses, duelo, dois jogadores, confusão e treino
 - Teclado, controle ou toque na tela
 
@@ -26,6 +27,7 @@ Baixe a pasta e abra o `index.html`. Não precisa instalar nada.
 | Arquivo | O que guarda |
 |---|---|
 | `campanha.js` | Missões, estrelas, portões, loja e conquistas |
+| `eclipse.js` | Missões, regras, chefes e desenho da segunda campanha |
 | `toque.js` | Controles na tela do celular |
 | `game.js` | Motor da luta, placar e telas |
 | `elenco.js`, `deuses.js`, `novos.js` | Fichas dos lutadores |
