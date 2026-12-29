@@ -14,7 +14,9 @@ Jogo de luta em plataformas, feito em JavaScript puro. Abre no navegador do comp
 - 20 ajudantes, 18 técnicas, golpe em dupla e 9 itens de arena
 - 5 trajes extras para cada lutador
 - Climas (noite, chuva, neve, névoa, fim de tarde) e um evento próprio em cada arena
-- 49 conquistas
+- 59 conquistas e três metas novas por dia
+- Aparo, esquiva perfeita, choque de golpes, fúria e objetos para arremessar
+- 8 regras de luta para escolher e uma Torre sem fim
 - Torneio dos Deuses, duelo, dois jogadores, confusão e treino
 - Teclado, controle ou toque na tela
 
@@ -26,6 +28,9 @@ Baixe a pasta e abra o `index.html`. Não precisa instalar nada.
 
 | Arquivo | O que guarda |
 |---|---|
+| `dinamica.js` | Aparo, esquiva, objetos, regras, Torre e metas do dia |
+| `brilho.js` | Efeitos dos poderes, luz, placar e abertura da luta |
+| `menus.js` | Ícones e molduras dos menus |
 | `campanha.js` | Missões, estrelas, portões, loja e conquistas |
 | `eclipse.js` | Missões, regras, chefes e desenho da segunda campanha |
 | `toque.js` | Controles na tela do celular |

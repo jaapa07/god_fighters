@@ -24,6 +24,6 @@ const solta=()=>{dedos.clear();base=null;for(const k in TC)delete TC[k];if(Z.fir
 for(const n of['touchstart','touchmove','touchend','touchcancel'])Z.addEventListener(n,e=>{e.preventDefault();audio();le(e)},{passive:false});
 addEventListener('resize',()=>{if(Z.firstChild){solta();setTimeout(monta,60)}});addEventListener('blur',solta);
 /* botão apagado = ainda não dá para usar */
-setInterval(()=>{const q=estado();if(!q||!pos.length||!document.body.classList.contains('playing'))return;const f=q.f,L={ult:q.treino||f.energy>=100,spec:q.treino||f.energy>=25,help:f.help.some(h=>h.cd<=0),swap:f.slots.filter(s=>s.hp>0).length>1};for(const p of pos)if(p.k in L){p.b.classList.toggle('off',!L[p.k]);if(p.k=='ult')p.b.classList.toggle('cheio',L.ult)}},150);
+setInterval(()=>{const q=estado();if(!q||!pos.length||!document.body.classList.contains('playing'))return;Z.classList.toggle('abre',q.abre);const f=q.f,L={ult:q.treino||f.energy>=100,spec:q.treino||f.energy>=25,help:f.help.some(h=>h.cd<=0),swap:f.slots.filter(s=>s.hp>0).length>1};for(const p of pos)if(p.k in L){p.b.classList.toggle('off',!L[p.k]);if(p.k=='ult')p.b.classList.toggle('cheio',L.ult)}},150);
 const previa=()=>{const P=document.getElementById('ajP');if(!P)return;P.innerHTML=html();veste(P)};
 return{monta,solta,previa}}
