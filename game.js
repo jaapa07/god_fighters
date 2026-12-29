@@ -227,7 +227,7 @@ const FIM={
  fogo:['Fogaréu',(f,F)=>shot(f,{k:'pillar',x:f.x+F*92,y:f.y-70,r:50,dm:5.5,ky:-12,kx:2,life:18,pierce:1})],gelo:['Estaca de gelo',(f,F)=>shot(f,{k:'spike',x:f.x+F*92,y:f.y-34,r:44,dm:5.5,ky:-11,kx:2,slow:60,life:22,pierce:1})],vento:['Pé de vento',(f,F)=>shot(f,{k:'wind',x:f.x+F*84,y:f.y-85,vx:F*3,r:60,dm:5.5,ky:-14,kx:1,life:20,pierce:1})]};
 for(const t in FIM2)FIM2[t]=[FIM[t],...FIM2[t].map(([n,h])=>[n,(f,F)=>h(f,F,shot,v0(f,F))])];
 const fimDe=id=>FIM[FI[id].sk]||FIM2[FI[id].t][(id.length+id.charCodeAt(1))%3];
-function onAtk(f){const F=f.face,d=D(f),t=f.t;if(f.atk=='sp'&&SKT[d.sk])SKT[d.sk](f,F,t);if(f.atk=='f2'&&t==14&&f.landed){const q=fimDe(S(f).id);f.n.finais++;q[1](f,F);say(f.x,f.y-150,q[0]+'!',TYPE[d.t].c,.9);sfx('spec')}if(f.atk=='sp'&&t==11)SK[d.sk](f,F);if(f.atk=='ult')UK[d.uk](f,F,t);if(f.atk=='tec')MA.usa(f,S(f).id,d.t,t)}
+function onAtk(f){const F=f.face,d=D(f),t=f.t;if(f.atk=='sp'&&SKT[d.sk])SKT[d.sk](f,F,t);if(f.atk=='f2'&&t==14&&f.landed){const q=fimDe(S(f).id);f.n.finais++;q[1](f,F);EF.final(G,f,EF.el(S(f).id,d.t));say(f.x,f.y-150,q[0]+'!',TYPE[d.t].c,.9);sfx('spec')}if(f.atk=='sp'&&t==11)SK[d.sk](f,F);if(f.atk=='ult')UK[d.uk](f,F,t);if(f.atk=='tec')MA.usa(f,S(f).id,d.t,t)}
 function hurt(v,a,o,src){ // o: dm kx ky st brk slow dir x y
   if(v.esq>0&&!amigo(a,v))DN.esquiva(v,a);
   if(v.inv>0||v.out||v.dead||G.over||a!=v&&amigo(a,v))return false;
@@ -248,7 +248,7 @@ function hurt(v,a,o,src){ // o: dm kx ky st brk slow dir x y
   if(manso&&v.cmb==1&&R()<.4)say(v.x,v.y-150,'Só ajudante fere','#fff3d6',.8);if(v.cmb>=16){v.inv=60;v.vx=dir*12}
   if(o.slow)v.slow=o.slow;v.last=a;v.lastT=300;
   a.energy=Math.min(100,a.energy+dm*.9*S(a).en);v.energy=Math.min(100,v.energy+dm*.6*S(v).en);
-  const big=o.dm>=9;if(big)G.fx.push({k:'anel',x:o.x,y:o.y,c:at.c,a:0,l:15});freeze=Math.max(freeze,big?6:3);shake=Math.max(shake,big?9:3);sfx(big?'big':'hit');pop(o.x,o.y,big?'big':'hit',at.c);if(big)QD.golpe(v.x,v.y,o.dm);
+  const big=o.dm>=9;if(big)G.fx.push({k:'anel',x:o.x,y:o.y,c:at.c,a:0,l:15});freeze=Math.max(freeze,big?6:3);shake=Math.max(shake,big?9:3);sfx(big?'big':'hit');pop(o.x,o.y,big?'big':'hit',at.c);if(big){if(!o.p)EF.marca(G,dir,EF.el(S(a).id,D(a).t));QD.golpe(v.x,v.y,o.dm)}
   if(adv&&v.cmb==1)say(v.x,v.y-(v.big?268:196),'Vantagem!',at.c);
   o.on?.(v,o.p);
   if(S(v).hp<=0){if(G.mode=='treino'){S(v).hp=S(v).max}else ko(v)}
@@ -488,7 +488,7 @@ function drawFx(f){const k=f.a/f.l;g.save();g.translate(f.x,f.y);
   else if(f.k=='anel'){g.globalAlpha=.8*(1-k);g.strokeStyle=f.c;g.lineWidth=9*(1-k)+1;g.beginPath();g.ellipse(0,0,24+k*96,(24+k*96)*.62,0,0,TAU);g.stroke()}
   else if(f.k=='q'){if(f.e!='L')VI.parte(g,f,k)}
   else if(f.k=='guard'){g.strokeStyle='#fff3d6';g.globalAlpha=1-k;g.lineWidth=5;g.beginPath();g.arc(0,0,14+k*30,0,TAU);g.stroke()}
-  else if(f.k=='raioS')EF.raio(g,f,k);else if(f.k=='vort')EF.vortice(g,f,k);
+  else if(f.k=='an')EF.rajada(g,f,k);else if(f.k=='raioS')EF.raio(g,f,k);else if(f.k=='vort')EF.vortice(g,f,k);
   else if(f.k=='big'&&EF.estouro(g,f,k)){if(k<.4&&!LOW)VI.golpe(g,{...f,k:'hit'},k)}
   else if(f.k=='big'&&f.c!=CT.vento){const i=f.c==CT.gelo?IM.hit_gelo:IM.fx_expl,w=230*(.45+Math.min(1,k*2.2)*.65);g.save();g.globalAlpha=k>.45?(1-k)/.55:1;g.rotate((f.r-3)*.12);g.drawImage(i,-w/2,-w*i.height/i.width/2,w,w*i.height/i.width);g.restore();if(k<.4&&!LOW)VI.golpe(g,{...f,k:'hit'},k)}
   else VI.golpe(g,f,k);

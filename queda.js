@@ -10,13 +10,13 @@ Q.nivel=q=>q.ch==null?0:q.ch<=0?3:q.ch<CHAO*.33?2:q.ch<CHAO*.68?1:0;
 /* golpe grande perto do piso firme tira firmeza dele */
 Q.golpe=(x,y,n)=>{const q=G();if(!Q.pode(q)||q.intro>0||q.over||q.qd)return;const p=q.pl.find(p=>p.s&&x>p.x-10&&x<p.x+p.w+10&&y>p.y-150&&y<p.y+40);if(!p)return;if(q.ch==null)q.ch=CHAO;
  const a=Q.nivel(q);q.ch-=n;const b=Q.nivel(q);for(let i=0;i<(b>a?14:4);i++)E.bit(x+(R()-.5)*60,p.y,i%2?'#c8b8a0':'#6a5a58');
- if(b>a){E.sfx('big');E.trava(b==3?0:3,8+b*4);E.say(x,p.y-190,['','O chão rachou!','O chão vai ceder!','Segura!'][b],b>1?'#ff8a6a':'#fff3d6',1.15)}};
+ if(b>a){EF.pedras(q,x,p.y,120+b*50);E.sfx('big');E.trava(b==3?0:3,8+b*4);E.say(x,p.y-190,['','O chão rachou!','O chão vai ceder!','Segura!'][b],b>1?'#ff8a6a':'#fff3d6',1.15)}};
 /* desenho guardado de cada piso, para cair em pedaços */
 const pedacos=q=>{const L=[];for(const p of q.pl){const w=p.w+40,h=p.s?300:70,c=document.createElement('canvas');c.width=w;c.height=h+94;const x=c.getContext('2d');x.translate(20-p.x,94-p.y);E.platform(x,p,q.stage,E.tick());const T=p.s?78:64;for(let i=0;i<w;i+=T)for(let j=0;j<h+94;j+=(p.s?98:164))L.push({c,sx:i,sy:j,w:Math.min(T,w-i),h:Math.min(p.s?98:164,h+94-j),x:p.x-20+i,y:p.y-94+j,vx:(R()-.5)*2.4,vy:-R()*3,a:0,va:(R()-.5)*.09,d:(p.s?0:6)+R()*9+j*.02})}return L};
 const DESCE=30,TROCA=62,FIM=92;
 /* devolve true enquanto a queda manda no jogo */
 Q.passo=q=>{if(!q.qd){if(q.ch==null||q.ch>0||q.over||q.intro>0||q.P.some(f=>f.st=='dead'&&!f.out)||!Q.pode(q))return false;
-  q.qd={t:0,de:q.stage,pa:QUEDA[q.stage],L:pedacos(q)};q.pl=[];q.pr=[];q.it=[];q.ob=[];q.ce=null;q.evN='';q.quedasC=(q.quedasC||0)+1;E.sfx('ko');E.trava(0,18);
+  q.qd={t:0,de:q.stage,pa:QUEDA[q.stage],L:pedacos(q)};q.pl=[];q.pr=[];q.it=[];q.ob=[];q.ce=null;q.evN='';q.quedasC=(q.quedasC||0)+1;E.sfx('ko');E.trava(0,18);for(const f of q.P)if(!f.out)EF.pedras(q,f.x,f.y+10,300);
   for(const f of q.P)if(!f.out)Object.assign(f,{st:'hurt',atk:null,buf:null,gr:null,stun:60,cmb:0,cmbD:0,vx:(R()-.5)*3,vy:-3,dash:0,inv:60});
   return true}
  const d=q.qd;d.t++;for(const p of d.L){if(d.t<p.d)continue;p.vy+=.75;p.x+=p.vx;p.y+=p.vy;p.a+=p.va}
