@@ -445,7 +445,7 @@ function drawF(f){if(f.out||f.some>0)return;f.pose=mix(f.pose,poseOf(f),f.st=='a
   f.sw=lp(f.sw||0,cl((f.vx-(f.gr?f.gr.dx:0))*f.face*.13+(f.gr?0:f.vy*.03),-1.5,1.5),.18);
   if(f.energy>=100&&f.st!='dead'&&!LOW)aura(g,f.x,f.y+2,TYPE[D(f).t].c,tick,9);
   const key=S(f).id+f.st+f.atk+(f.flash>0)+(f.slow>0),every=LOW?4:2;if(!f.cv||f.key!=key||(tick+f.i)%every==0&&f.rt!=tick){f.key=key;f.rt=tick;
-  f.cv=render(S(f).id,f.pose,f.anim,{rim:SCENES[G.stage].nev[1],sw:f.sw,ouch:f.st=='hurt'||f.st=='dead',tr:S(f).tr},f.cv,LOW?1:1.5);
+  f.cv=render(S(f).id,f.pose,f.anim,{rim:SCENES[G.stage].nev[1],sw:f.sw,ouch:f.st=='hurt'||f.st=='dead',tr:S(f).tr,qd:quadro(f,AT,G)},f.cv,LOW?1:1.5);
   const amb=SCENES[G.stage].luz,tint=f.flash>0?'#ffffff':f.slow>0?'#8fe4f4':amb[0];if(tint){const c=f.cv.x;c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.globalAlpha=f.flash>0?.75:f.slow>0?.32:1;if(f.flash>0||f.slow>0)c.fillStyle=tint;else{const q=c.createLinearGradient(0,120,0,310);q.addColorStop(0,amb[1]);q.addColorStop(.5,amb[0]+'00');q.addColorStop(1,amb[0]+'55');c.fillStyle=q}c.fillRect(0,0,f.cv.width,f.cv.height);c.globalAlpha=1;c.globalCompositeOperation='source-over'}if(!LOW)VI.aro(f.cv,f.face,SCENES[G.stage].nev[1])}
   VI.atras(g,f,OX,OY,SW,SH);
   g.imageSmoothingEnabled=cam.z*DPR<1.45;g.save();g.translate(Math.round(f.x),Math.round(f.y));{const z=f.big?1.4:1,q=calm?0:f.sq||0;g.scale(f.face*z*(1+q*.16),z*(1-q*.18));if(f.sq)f.sq=Math.abs(f.sq)<.04?0:f.sq*.8}
@@ -617,11 +617,11 @@ function roster(){const inD=decks[who].map(b=>crate(b.c)).filter(c=>c.k=='f').ma
   refaz($('dA'),['p.','g.'].map((k,i)=>`<button data-s="${k+cur}" ${i?'':'class="go"'} aria-pressed="${sel==k+cur}">${i?'Pegar 3×2 (mais forte)':'Pegar 2×2'}</button>`).join(''),'s')}
 /* o primeiro da banca respira no menu inicial */
 let hvC=null,hvP=null,hvT=0;function heroi(z){const c=$('hv');if(!c)return;if(z){hvP=null;hvT=0}const id=c.dataset.id,tr=TJ[id]||0,f={anim:hvT*3,st:'free',gr:{dx:0},vx:0,vy:0,dash:0,t:0},m=hvT%150;if(m>105&&m<117){f.st='atk';f.atk='l2';f.t=(m-105)*2}else if(m>=117&&m<132){f.st='atk';f.atk='hv';f.t=(m-117)*2.4}hvT++;
-  hvP=hvP?mix(hvP,poseOf(f),.45):poseOf(f);hvC=render(id,hvP,f.anim,{sw:0,tr},hvC,2);const q=c.getContext('2d');q.clearRect(0,0,c.width,c.height);q.drawImage(hvC,60,60,480,360,0,0,480,360)}
+  hvP=hvP?mix(hvP,poseOf(f),.45):poseOf(f);hvC=render(id,hvP,f.anim,{sw:0,tr,qd:quadro(f,AT)},hvC,2);const q=c.getContext('2d');q.clearRect(0,0,c.width,c.height);q.drawImage(hvC,60,60,480,360,0,0,480,360)}
 setInterval(()=>{if(!calm&&!LOW&&!document.hidden&&(innerWidth>820||innerHeight<=480)&&$('title').classList.contains('on'))heroi()},66);
 /* prévia animada: parado, golpe, corrida */
 let pvC=null,pvT=0,pvP=null;setInterval(()=>{if(!$('banca').classList.contains('on'))return;pvT++;const m=pvT%170,f={anim:pvT*2,st:'free',gr:{dx:0},vx:0,vy:0,dash:0,t:0};if(m>70&&m<92){f.st='atk';f.atk='l2';f.t=(m-70)}else if(m>=92&&m<120){f.st='atk';f.atk='hv';f.t=(m-92)*1.4}else if(m>=130&&m<165)f.vx=5;
-  pvP=mix(pvP,poseOf(f),.4);pvC=render(cur,pvP,f.anim,{sw:f.vx?.7:0,tr:TJ[cur]||0},pvC,2);const c=$('pv'),q=c.getContext('2d');q.imageSmoothingEnabled=false;q.clearRect(0,0,c.width,c.height);q.drawImage(pvC,50,40,500,390,0,0,500,390)},33);
+  pvP=mix(pvP,poseOf(f),.4);pvC=render(cur,pvP,f.anim,{sw:f.vx?.7:0,tr:TJ[cur]||0,qd:quadro(f,AT)},pvC,2);const c=$('pv'),q=c.getContext('2d');q.imageSmoothingEnabled=false;q.clearRect(0,0,c.width,c.height);q.drawImage(pvC,50,40,500,390,0,0,500,390)},33);
 const AJUDA='Escolha um caixote e toque na grade para encaixar. Toque num caixote encaixado para tirar.',say2=s=>$('msg').textContent=s,at=i=>({c:sel,x:i%5,y:i/5|0,r:rot});
 $('banca').addEventListener('click',e=>{const q=e.target.closest('[data-tr],[data-w],[data-s],[data-c],[data-b],[data-p],[data-f]');if(!q)return;const s=q.dataset,d=decks[who];
   if(s.tr!=null){const i=+s.tr;if(i&&!CP.dono['t.'+cur+'.'+i]&&!CP.compraTraje(cur,i))return;TJ[cur]=i;save('trajes',TJ);uis('pick');banca();return}

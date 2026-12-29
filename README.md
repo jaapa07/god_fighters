@@ -6,7 +6,7 @@ Jogo de luta em plataformas, feito em JavaScript puro. Abre no navegador do comp
 
 ## O que tem
 
-- 72 lutadores em pixel art: 62 liberados desde o começo, 8 da campanha e 2 chefes do torneio
+- 73 lutadores em pixel art: 63 liberados desde o começo, 8 da campanha e 2 chefes do torneio
 - 14 arenas, cada uma com plataformas próprias
 - Campanha com 56 missões, três estrelas em cada uma, portões e um chefe por arena
 - Volta do Eclipse: uma segunda campanha com mais 56 missões, regras novas, chefes com poderes extras e prêmios próprios
@@ -28,6 +28,7 @@ Baixe a pasta e abra o `index.html`. Não precisa instalar nada.
 
 | Arquivo | O que guarda |
 |---|---|
+| `folhas.js` | Lutadores desenhados quadro a quadro (8 poses) |
 | `dinamica.js` | Aparo, esquiva, objetos, regras, Torre e metas do dia |
 | `brilho.js` | Efeitos dos poderes, luz, placar e abertura da luta |
 | `menus.js` | Ícones e molduras dos menus |
