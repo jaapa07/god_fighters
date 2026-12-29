@@ -29,6 +29,8 @@ Baixe a pasta e abra o `index.html`. Não precisa instalar nada.
 | Arquivo | O que guarda |
 |---|---|
 | `folhas.js` | Lutadores desenhados quadro a quadro (8 poses) |
+| `efeitos.js` | Folha de 16 efeitos pintados (escudos, impactos, cometas, super) |
+| `queda.js` | Chão que racha, quebra e leva a luta para outra arena |
 | `dinamica.js` | Aparo, esquiva, objetos, regras, Torre e metas do dia |
 | `brilho.js` | Efeitos dos poderes, luz, placar e abertura da luta |
 | `menus.js` | Ícones e molduras dos menus |
